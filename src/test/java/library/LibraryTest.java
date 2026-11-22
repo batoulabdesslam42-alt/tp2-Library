@@ -28,4 +28,92 @@ public void testLoanDueDate() {
     assertEquals(LocalDate.of(2026, 1, 15), loan.getDueDate());
     assertTrue(loan.isOpen());
 }
+@Test
+public void testLendAndReturnCopy() {
+Library library = new Library();
+
+Member member = new Member("M02", "Sara");
+Book book = new Book("67890", "Java Basics", 2025);
+Copy copy = new Copy("C02", book);
+
+library.registerMember(member);
+library.registerBook(book);
+library.registerCopy(copy);
+
+Loan loan = library.lendCopy(member, copy, LocalDate.now());
+
+assertFalse(copy.isAvailable());
+assertTrue(loan.isOpen());
+
+library.returnCopy(loan, LocalDate.now());
+
+assertTrue(copy.isAvailable());
+assertFalse(loan.isOpen());
+}
+@Test
+public void testCannotLendUnavailableCopy() {
+Library library = new Library();
+
+Member member = new Member("M03", "Ali");
+Book book = new Book("11111", "Java", 2025);
+Copy copy = new Copy("C03", book);
+
+library.registerMember(member);
+library.registerCopy(copy);
+
+library.lendCopy(member, copy, LocalDate.now());
+
+assertThrows(IllegalStateException.class, () -> {
+    library.lendCopy(member, copy, LocalDate.now());
+});
+}
+@Test
+public void testLoanLate() {
+Member member = new Member("M04", "Sara");
+Book book = new Book("22222", "Java", 2025);
+Copy copy = new Copy("C04", book);
+
+LocalDate startDate = LocalDate.of(2026, 1, 1);
+Loan loan = new Loan(member, copy, startDate);
+
+assertFalse(loan.isLate(LocalDate.of(2026, 1, 15)));
+assertTrue(loan.isLate(LocalDate.of(2026, 1, 16)));
+}
+@Test
+public void testBooksEquality() {
+Book book1 = new Book("12345", "Java", 2024);
+Book book2 = new Book("12345", "Java Advanced", 2025);
+Book book3 = new Book("67890", "Python", 2024);
+
+assertEquals(book1, book2);
+assertNotEquals(book1, book3);
+}
+@Test
+public void testCannotLendToUnregisteredMember() {
+Library library = new Library();
+
+Member member = new Member("M05", "Ahmed");
+Book book = new Book("33333", "Java", 2025);
+Copy copy = new Copy("C05", book);
+
+library.registerCopy(copy);
+
+assertThrows(IllegalArgumentException.class, () -> {
+    library.lendCopy(member, copy, LocalDate.now());
+});
+}
+@Test
+public void testCannotLendUnregisteredCopy() {
+Library library = new Library();
+
+Member member = new Member("M06", "Sara");
+Book book = new Book("44444", "Java", 2025);
+Copy copy = new Copy("C06", book);
+
+library.registerMember(member);
+
+assertThrows(IllegalArgumentException.class, () -> {
+    library.lendCopy(member, copy, LocalDate.now());
+});
+}
 }
