@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDate;
 
 import org.junit.jupiter.api.Test;
-
+import java.util.List;
 public class LibraryTest {
 
 @Test
@@ -115,5 +115,23 @@ library.registerMember(member);
 assertThrows(IllegalArgumentException.class, () -> {
     library.lendCopy(member, copy, LocalDate.now());
 });
+}
+@Test
+public void testSearchByTitle() {
+Library library = new Library();
+
+Book book1 = new Book("123", "Java Programming", 2024);
+Book book2 = new Book("456", "Python Basics", 2023);
+Book book3 = new Book("789", "Advanced Java", 2025);
+
+library.registerBook(book1);
+library.registerBook(book2);
+library.registerBook(book3);
+
+List<Book> result = library.searchByTitle("java");
+
+assertEquals(2, result.size());
+assertTrue(result.contains(book1));
+assertTrue(result.contains(book3));
 }
 }

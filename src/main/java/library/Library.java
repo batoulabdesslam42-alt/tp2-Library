@@ -53,4 +53,19 @@ public void returnCopy(Loan loan, LocalDate date) {
     loan.setReturnDate(date);
     loan.getCopy().setAvailable(true);
 }
+public List<Book> searchByTitle(String keyword) {
+
+List<Book> result = new ArrayList<>();
+
+for (Book book : books) {
+
+    if (book.getTitle().toLowerCase()
+            .contains(keyword.toLowerCase())) {
+
+        result.add(book);
+    }
+}
+
+return result;
+}
 }
