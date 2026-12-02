@@ -134,4 +134,17 @@ assertEquals(2, result.size());
 assertTrue(result.contains(book1));
 assertTrue(result.contains(book3));
 }
+@Test
+public void testSearchByTitleCaseInsensitive() {
+    Library library = new Library();
+
+    Book book = new Book("999", "Java Programming", 2024);
+
+    library.registerBook(book);
+
+    List<Book> result = library.searchByTitle("JAVA");
+
+    assertEquals(1, result.size());
+    assertTrue(result.contains(book));
+}
 }
